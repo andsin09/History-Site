@@ -1,0 +1,436 @@
+/* Custom WWII Palette */
+:root {
+    --paper: #e6dab8;
+    --folder: #c2a679;
+    --ink: #1a1a1a;
+    --stamp: #8b0000;
+    --desk: #1e1b18;
+    
+    /* Nuclear Palette */
+    --nuke-white: #ffffff;
+    --nuke-yellow: #ffdd44;
+    --nuke-orange: #ff7700;
+    --nuke-red: #aa2200;
+    --nuke-dark: #2a1111;
+    --nuke-smoke: #111111;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background: var(--desk);
+    background-image: url('https://www.transparenttextures.com/patterns/dark-wood.png');
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Courier New", Courier, monospace;
+    overflow: hidden;
+}
+
+/* Ambient Lighting */
+.desk-lamp {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(0,0,0,0.85) 90%);
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Screen Shake Animation applied to the main container */
+.war-room {
+    position: relative;
+    width: 900px;
+    height: 600px;
+    display: flex;
+    animation: screenShake 8s infinite; /* Synced with explosion */
+}
+
+@keyframes screenShake {
+    0%, 10% { transform: translate(0, 0) rotate(0); }
+    11% { transform: translate(-3px, 3px) rotate(-0.5deg); }
+    12% { transform: translate(3px, -3px) rotate(0.5deg); }
+    13% { transform: translate(-2px, 2px) rotate(0); }
+    14% { transform: translate(0, 0); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Tab Navigation */
+.tab-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 50px;
+    z-index: 50;
+}
+
+.tab-btn {
+    background: var(--folder);
+    border: 2px solid #8e795a;
+    border-right: none;
+    padding: 20px 12px;
+    cursor: pointer;
+    border-radius: 8px 0 0 8px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-weight: bold;
+    color: #4a3a21;
+    box-shadow: -5px 5px 10px rgba(0,0,0,0.4);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
+}
+
+.tab-btn:hover { background: #dcc296; transform: translateX(-5px); }
+
+.tab-btn.active {
+    background: var(--paper);
+    color: var(--stamp);
+    transform: translateX(5px) scale(1.1);
+    z-index: 60;
+}
+
+/* Dossier Content */
+.dossier-stack {
+    flex-grow: 1;
+    position: relative;
+    perspective: 1000px;
+}
+
+.dossier {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--paper) url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    padding: 50px;
+    border: 1px solid #dcd1af;
+    box-shadow: 10px 10px 40px rgba(0,0,0,0.8);
+    display: none;
+    transform-style: preserve-3d;
+}
+
+.dossier.active {
+    display: block;
+    animation: fileIn 0.5s ease-out forwards;
+     overflow-y: auto;
+}
+
+@keyframes fileIn {
+    0% { transform: translateZ(-200px) translateY(-50px) rotate(5deg); opacity: 0; }
+    100% { transform: translateZ(0) translateY(0) rotate(-0.5deg); opacity: 1; }
+}
+
+/* Text Stylings */
+h1 { text-align: center; border-bottom: 4px double var(--ink); padding-bottom: 10px; margin-bottom: 30px; }
+h2 { font-size: 1.1rem; text-decoration: underline; margin-top: 25px; }
+.date { font-weight: bold; border: 1px solid var(--ink); display: inline-block; padding: 5px 10px; }
+
+.redacted {
+    background: #000;
+    color: #000;
+    transition: color 0.4s;
+    cursor: help;
+    padding: 0 2px;
+}
+.redacted:hover { color: #fff; }
+
+.stamp {
+    position: absolute;
+    bottom: 40px; right: 50px;
+    border: 5px solid var(--stamp);
+    color: var(--stamp);
+    padding: 10px 20px;
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    transform: rotate(-15deg);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* --- FILM SQUARE CONTAINER --- */
+.film-square-container {
+    float: right;
+    width: 220px;
+    margin: 0 0 20px 20px;
+    text-align: center;
+    transform: rotate(2deg);
+}
+
+.archive-footage-square {
+    width: 100%;           /* Or a fixed width like 400px */
+    height: auto;          /* Let the height adjust naturally */
+    min-height: 200px;     /* Prevents it from being invisible if link breaks */
+    position: relative;
+    overflow: hidden;
+}
+
+.archive-photo {
+    width: 100%;
+    height: auto;          /* Image dictates the height */
+    position: relative;    /* Changed from absolute to push the container open */
+    display: block;
+    filter: grayscale(1) contrast(1.2) sepia(0.2);
+}
+
+.caption {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.vignette {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 40%, black 130%);
+    z-index: 50;
+    pointer-events: none;
+}
+
+.film-grain {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.4;
+    animation: flicker 0.15s infinite;
+    z-index: 51;
+    pointer-events: none;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.3; transform: translateX(0); }
+    50% { opacity: 0.5; transform: translateX(1px); }
+    100% { opacity: 0.3; transform: translateX(-1px); }
+}
+
+/* =========================================
+   REALISTIC NUCLEAR ANIMATION ENGINE
+   ========================================= */
+
+/* The Scene Container */
+.nuke-scene {
+    position: absolute;
+    width: 100%; height: 100%;
+    bottom: 0; left: 0;
+    overflow: hidden;
+    /* IMPORTANT: Blur + High Contrast creates the "liquid/fire" merging effect */
+    filter: blur(5px) contrast(3); 
+    background: #000;
+}
+
+/* 1. THE FLASH (Whiteout) */
+.flash-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff;
+    z-index: 40;
+    opacity: 0;
+    animation: atomicFlash 8s infinite;
+}
+
+@keyframes atomicFlash {
+    0%, 9% { opacity: 0; }
+    10% { opacity: 1; } /* DETONATION */
+    12% { opacity: 0.8; }
+    30% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* 2. THE SHOCKWAVE */
+.shockwave-ring {
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 20px; height: 10px;
+    border: 15px solid rgba(255,255,255, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, 50%) scale(0);
+    z-index: 30;
+    animation: shockwave 8s infinite linear;
+}
+
+@keyframes shockwave {
+    0%, 10% { transform: translate(-50%, 50%) scale(0); opacity: 0; }
+    11% { opacity: 1; }
+    20% { opacity: 0; transform: translate(-50%, 50%) scale(15); border-width: 0; }
+    100% { opacity: 0; }
+}
+
+/* 3. THE CLOUD GROUP (Stem + Cap) */
+/* This container holds the shapes that will 'melt' together */
+.cloud-group {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    animation: cloudColor 8s infinite;
+}
+
+/* Animation for the changing colors of the cloud itself */
+@keyframes cloudColor {
+    0%, 10% { opacity: 0; filter: brightness(0); }
+    11% { opacity: 1; filter: brightness(10) hue-rotate(0deg); } /* Bright White */
+    15% { filter: brightness(3) sepia(1) saturate(5) hue-rotate(-20deg); } /* Yellow/Orange */
+    25% { filter: brightness(1.5) sepia(1) saturate(8) hue-rotate(-40deg); } /* Red */
+    50% { filter: brightness(0.6) sepia(1) saturate(2) hue-rotate(-50deg); } /* Dark Red/Smoke */
+    90% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.1); filter: brightness(0); }
+}
+
+/* THE STEM */
+.stem {
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 30px; height: 0;
+    background: radial-gradient(circle at center, var(--nuke-white), var(--nuke-orange));
+    border-radius: 20px;
+    animation: growStem 8s infinite ease-out;
+}
+
+@keyframes growStem {
+    0%, 10% { height: 0; width: 10px; opacity: 0; }
+    11% { opacity: 1; }
+    40% { height: 160px; width: 50px; }
+    100% { height: 180px; width: 60px; opacity: 0.8; }
+}
+
+/* THE CAP (Built of 3 merging circles) */
+.cap-base, .cap-mid, .cap-top {
+    position: absolute;
+    left: 50%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, var(--nuke-white) 0%, var(--nuke-yellow) 30%, var(--nuke-red) 70%, var(--nuke-dark) 100%);
+    transform: translate(-50%, 0) scale(0);
+    opacity: 0;
+}
+
+/* Bottom part of the mushroom cap */
+.cap-base {
+    bottom: 80px;
+    width: 120px; height: 80px;
+    animation: expandCapBase 8s infinite ease-out;
+}
+
+/* Middle wider part */
+.cap-mid {
+    bottom: 100px;
+    width: 160px; height: 100px;
+    animation: expandCapMid 8s infinite ease-out;
+}
+
+/* Top domed part */
+.cap-top {
+    bottom: 130px;
+    width: 140px; height: 90px;
+    animation: expandCapTop 8s infinite ease-out;
+}
+
+@keyframes expandCapBase {
+    0%, 10% { transform: translate(-50%, 100px) scale(0); opacity: 0; }
+    12% { opacity: 1; }
+    40% { transform: translate(-50%, 0) scale(1); }
+    100% { transform: translate(-50%, -10px) scale(1.1); }
+}
+
+@keyframes expandCapMid {
+    0%, 11% { transform: translate(-50%, 100px) scale(0); opacity: 0; }
+    13% { opacity: 1; }
+    45% { transform: translate(-50%, 0) scale(1); }
+    100% { transform: translate(-50%, -15px) scale(1.2); }
+}
+
+@keyframes expandCapTop {
+    0%, 12% { transform: translate(-50%, 100px) scale(0); opacity: 0; }
+    14% { opacity: 1; }
+    50% { transform: translate(-50%, 0) scale(1); }
+    100% { transform: translate(-50%, -20px) scale(1.15); }
+}
+
+/* 4. GROUND DEBRIS / DUST */
+.ground-debris {
+    position: absolute;
+    bottom: -10px; left: 50%;
+    width: 200px; height: 40px;
+    background: radial-gradient(ellipse at center, var(--nuke-red), transparent 70%);
+    transform: translate(-50%, 0) scale(0);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: debrisSpread 8s infinite ease-out;
+}
+
+@keyframes debrisSpread {
+    0%, 11% { transform: translate(-50%, 0) scale(0); }
+    12% { transform: translate(-50%, 0) scale(0.2); }
+    100% { transform: translate(-50%, 0) scale(1.5); opacity: 0; }
+}
+
+/* Styling for the Soviet Map Visual */
+.soviet-map {
+    background: #2a2a2a; /* Darker slate for a map feel */
+    position: relative;
+    overflow: hidden;
+}
+
+.map-graphic {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.arrow {
+    position: absolute;
+    width: 0; 
+    height: 0; 
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #8b0000; /* Deep Soviet Red */
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+
+.arrow.north { top: 20%; left: 40%; transform: rotate(180deg); }
+.arrow.west { top: 40%; right: 10%; transform: rotate(90deg); }
+
+.unit-marker {
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    color: #8b0000;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.tactical-map {
+    width: 100%;
+    /* This limits the height so it doesn't take over the whole screen */
+    max-height: 450px; 
+    position: relative;
+    overflow: hidden;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    display: flex;         /* Centers the image if it's narrow */
+    justify-content: center;
+    align-items: center;
+}
+
+.tactical-map .archive-photo {
+    width: 100%;
+    height: 100%;
+    /* Change to 'contain' so the map is never cropped */
+    object-fit: contain; 
+    display: block;
+    z-index: 1;
+    filter: grayscale(1) contrast(1.1) sepia(0.3);
+}
+
+/* Ensure grain and vignette cover ONLY the visible map area */
+.tactical-map .film-grain, 
+.tactical-map .vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
